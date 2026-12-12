@@ -11,8 +11,8 @@
     color: #fff;
     min-height: 100vh;
     overflow-x: hidden;
+    background: #222;
   }
-  /* BACKGROUND: change this photo to your main wedding photo */
   .bg {
     position: fixed; inset: 0;
     background: url('images/background.jpeg') center/cover no-repeat;
@@ -25,23 +25,23 @@
   header {
     display: flex; justify-content: space-between; align-items: center;
     padding: 24px 48px; border-bottom: 1px solid rgba(255,255,255,0.2);
+    flex-wrap: wrap; gap: 10px;
   }
   .logo { letter-spacing: 6px; font-size: 20px; }
   nav a { color: #fff; text-decoration: none; margin: 0 14px; font-size: 15px; }
   .btn {
     background: #b07a4a; color: #fff; padding: 10px 20px;
     border-radius: 8px; text-decoration: none; font-size: 14px;
+    display: inline-block;
   }
   .hero { text-align: center; padding: 50px 20px 10px; }
   .hero h1 { font-size: 48px; font-weight: normal; }
   .hero p { margin: 12px 0 20px; font-size: 18px; opacity: 0.9; }
-
-  /* CAROUSEL */
   .carousel {
     display: flex; gap: 20px;
     overflow-x: auto;
     scroll-snap-type: x mandatory;
-    padding: 40px 50vw 60px;
+    padding: 40px calc(50vw - 130px) 60px;
     scrollbar-width: none;
   }
   .carousel::-webkit-scrollbar { display: none; }
@@ -63,6 +63,10 @@
     position: absolute; left: 16px; bottom: 16px;
     font-size: 20px; text-shadow: 0 2px 8px #000;
   }
+  @media (max-width: 600px) {
+    header { padding: 16px 20px; }
+    .hero h1 { font-size: 30px; }
+  }
 </style>
 </head>
 <body>
@@ -81,21 +85,19 @@
 
 <section class="hero">
   <h1>Your Dream Wedding, Beautifully Decorated</h1>
-  <p>Decorations created by the Happy Wishes team, Ajmer Rajasthan.</p>
+  <p>Decorations created by the Happy Wishes team, Ajmer and Pushkar.</p>
   <a class="btn" href="tel:8559907812">Book your event</a>
 </section>
 
-<!-- CARDS: copy one card block to add more photos -->
 <section class="carousel" id="carousel">
-  <div class="card"><img src="images/Decor1.jpeg" alt="Decor 1"><span>Wedding</span></div>
-  <div class="card"><img src="images/Decor2.jpeg" alt="Decor 2"><span>Corporate</span></div>
-  <div class="card"><img src="images/Decor3.jpeg" alt="Decor 3"><span>Birthday</span></div>
-  <div class="card"><img src="images/Decor4.jpeg" alt="Decor 4"><span>House warming</span></div>
-  <div class="card"><img src="images/Decor5.jpeg" alt="Decor 5"><span>Parties</span></div>
+  <div class="card"><img src="images/decor 1.jpeg" alt="Decor 1"><span>Wedding</span></div>
+  <div class="card"><img src="images/decor 2.jpeg" alt="Decor 2"><span>Corporate</span></div>
+  <div class="card"><img src="images/decor 3.jpeg" alt="Decor 3"><span>Birthday</span></div>
+  <div class="card"><img src="images/decor 4.jpeg" alt="Decor 4"><span>House Warming</span></div>
+  <div class="card"><img src="images/decor 5.jpeg" alt="Decor 5"><span>Parties</span></div>
 </section>
 
 <script>
-  // Zoom the card that is closest to the center of the screen
   const carousel = document.getElementById('carousel');
   const cards = document.querySelectorAll('.card');
 

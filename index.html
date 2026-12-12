@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Happy Wishes - Mood Board</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: Georgia, serif;
+    color: #fff;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+  /* BACKGROUND: change this photo to your main wedding photo */
+  .bg {
+    position: fixed; inset: 0;
+    background: url('images/background.jpg') center/cover no-repeat;
+    z-index: -2;
+  }
+  .bg::after {
+    content: ''; position: absolute; inset: 0;
+    background: rgba(0,0,0,0.55);
+  }
+  header {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 24px 48px; border-bottom: 1px solid rgba(255,255,255,0.2);
+  }
+  .logo { letter-spacing: 6px; font-size: 20px; }
+  nav a { color: #fff; text-decoration: none; margin: 0 14px; font-size: 15px; }
+  .btn {
+    background: #b07a4a; color: #fff; padding: 10px 20px;
+    border-radius: 8px; text-decoration: none; font-size: 14px;
+  }
+  .hero { text-align: center; padding: 50px 20px 10px; }
+  .hero h1 { font-size: 48px; font-weight: normal; }
+  .hero p { margin: 12px 0 20px; font-size: 18px; opacity: 0.9; }
+
+  /* CAROUSEL */
+  .carousel {
+    display: flex; gap: 20px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding: 40px 50vw 60px;
+    scrollbar-width: none;
+  }
+  .carousel::-webkit-scrollbar { display: none; }
+  .card {
+    flex: 0 0 auto;
+    width: 260px; height: 340px;
+    border-radius: 18px;
+    overflow: hidden;
+    position: relative;
+    scroll-snap-align: center;
+    transform: scale(0.8);
+    opacity: 0.6;
+    transition: transform 0.3s ease, opacity 0.3s ease;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    border: 1px solid rgba(255,255,255,0.25);
+  }
+  .card img { width: 100%; height: 100%; object-fit: cover; }
+  .card span {
+    position: absolute; left: 16px; bottom: 16px;
+    font-size: 20px; text-shadow: 0 2px 8px #000;
+  }
+</style>
+</head>
+<body>
+<div class="bg"></div>
+
+<header>
+  <div class="logo">HAPPY WISHES</div>
+  <nav>
+    <a href="#">Explore</a>
+    <a href="#">Decor</a>
+    <a href="#">Events</a>
+    <a href="#">About</a>
+  </nav>
+  <a class="btn" href="tel:8559907812">Call us</a>
+</header>
+
+<section class="hero">
+  <h1>Your Dream Wedding, Beautifully Decorated</h1>
+  <p>Decorations created by the Happy Wishes team, Ajmer and Pushkar.</p>
+  <a class="btn" href="tel:8559907812">Book your event</a>
+</section>
+
+<!-- CARDS: copy one card block to add more photos -->
+<section class="carousel" id="carousel">
+  <div class="card"><img src="images/decor1.jpg" alt="Decor 1"><span>Mandap</span></div>
+  <div class="card"><img src="images/decor2.jpg" alt="Decor 2"><span>Stage</span></div>
+  <div class="card"><img src="images/decor3.jpg" alt="Decor 3"><span>Entrance</span></div>
+  <div class="card"><img src="images/decor4.jpg" alt="Decor 4"><span>Haldi</span></div>
+  <div class="card"><img src="images/decor5.jpg" alt="Decor 5"><span>Sangeet</span></div>
+</section>
+
+<script>
+  // Zoom the card that is closest to the center of the screen
+  const carousel = document.getElementById('carousel');
+  const cards = document.querySelectorAll('.card');
+
+  function updateZoom() {
+    const center = window.innerWidth / 2;
+    cards.forEach(card => {
+      const rect = card.getBoundingClientRect();
+      const cardCenter = rect.left + rect.width / 2;
+      const distance = Math.abs(center - cardCenter);
+      const scale = Math.max(0.8, 1.25 - distance / 600);
+      card.style.transform = 'scale(' + scale + ')';
+      card.style.opacity = Math.max(0.5, 1 - distance / 700);
+    });
+  }
+
+  carousel.addEventListener('scroll', updateZoom);
+  window.addEventListener('resize', updateZoom);
+  updateZoom();
+</script>
+</body>
+</html>

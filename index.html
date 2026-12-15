@@ -222,6 +222,7 @@
     header { padding: 12px 18px; }
     nav { display: none; }
     .arrow { display: none; }
+    .viewer .arrow { display: block; width: 38px; height: 38px; }
     .card { width: 240px; height: 330px; }
     .carousel { padding: 40px calc(50vw - 120px) 60px; }
   }
@@ -233,9 +234,9 @@
 <header>
   <div class="logo">HAPPY <b>WISHES</b></div>
   <nav>
-    <a href="#Gallery">Gallery</a>
-    <a href="#Services">Events</a>
-    <a href="#Contact">Contact</a>
+    <a href="#gallery">Gallery</a>
+    <a href="#services">Events</a>
+    <a href="#contact">Contact</a>
   </nav>
   <a class="btn" href="tel:+918559907812">Call us</a>
 </header>
@@ -246,18 +247,18 @@
   <p>Weddings, birthdays, corporate events and every special moment - planned and decorated by the Happy Wishes team.</p>
   <div class="actions">
     <a class="btn" href="tel:+918559907812">Book your event</a>
-    <a class="btn ghost" href="#Gallery">See our work</a>
+    <a class="btn ghost" href="#gallery">See our work</a>
   </div>
 </section>
 
-<section class="carousel-wrap" id="Gallery">
+<section class="carousel-wrap" id="gallery">
   <button class="arrow left" id="prev" aria-label="Previous">&#8249;</button>
   <div class="carousel" id="carousel">
-    <div class="card" data-Gallery="haldi"><img src="Haldi.jpeg" alt="Haldi Ceremony decoration by Happy Wishes" loading="lazy" onerror="coverFallback(this,'Haldi')"><span>Haldi Ceremony</span></div>
-    <div class="card" data-Gallery="mehndi"><img src="Mhendi.jpeg" alt="Mhendi Carnival decoration by Happy Wishes" loading="lazy" onerror="coverFallback(this,'Mhendi')"><span>Mhendi Carnival</span></div>
-    <div class="card" data-Gallery="sangeet"><img src="Sangeet_Night.jpeg" alt="Sangeet Night decoration by Happy Wishes" loading="lazy" onerror="coverFallback(this,'Sangeet Night')"><span>Sangeet Night</span></div>
-    <div class="card" data-Gallery="barat"><img src="Barat.jpeg" alt="Barat and Couple Entry decoration by Happy Wishes" loading="lazy" onerror="coverFallback(this,'Barat')"><span>Barat &amp; Couple Entry</span></div>
-    <div class="card" data-Gallery="reception"><img src="Reception.jpeg" alt="Reception and Phere decoration by Happy Wishes" loading="lazy" onerror="coverFallback(this,'Reception')"><span>Reception &amp; Phere</span></div>
+    <div class="card" data-gallery="haldi"><img src="Haldi.jpeg" alt="Haldi Ceremony decoration by Happy Wishes" loading="lazy" onerror="coverFallback(this,'Haldi')"><span>Haldi Ceremony</span></div>
+    <div class="card" data-gallery="mehndi"><img src="Mhendi.jpeg" alt="Mhendi Carnival decoration by Happy Wishes" loading="lazy" onerror="coverFallback(this,'Mhendi')"><span>Mhendi Carnival</span></div>
+    <div class="card" data-gallery="sangeet"><img src="Sangeet_Night.jpeg" alt="Sangeet Night decoration by Happy Wishes" loading="lazy" onerror="coverFallback(this,'Sangeet_Night')"><span>Sangeet Night</span></div>
+    <div class="card" data-gallery="barat"><img src="Barat.jpeg" alt="Barat and Couple Entry decoration by Happy Wishes" loading="lazy" onerror="coverFallback(this,'Barat')"><span>Barat &amp; Couple Entry</span></div>
+    <div class="card" data-gallery="reception"><img src="Reception.jpeg" alt="Reception and Phere decoration by Happy Wishes" loading="lazy" onerror="coverFallback(this,'Reception')"><span>Reception &amp; Phere</span></div>
   </div>
   <button class="arrow right" id="next" aria-label="Next">&#8250;</button>
 </section>
@@ -267,26 +268,25 @@
   <p>From small family functions to grand celebrations - everything under one roof.</p>
   <div class="grid">
     <div class="tile">
-      <div class="tile-img" data-emoji="💍"><img src="decor1.jpeg" alt="Wedding decoration by Happy Wishes" loading="lazy" onerror="coverFallback(this,'service-wedding')"></div>
+      <div class="tile-img" data-emoji="💍"><img src="decor1.jpeg" alt="Wedding decoration by Happy Wishes" loading="lazy" onerror="coverFallback(this,'decor1')"></div>
       <div class="tile-body"><h3>Wedding</h3><p>Stage, mandap, entry gate, flowers</p></div>
     </div>
     <div class="tile">
-      <div class="tile-img" data-emoji="🎂"><img src="decor3.jpeg" alt="Birthday decoration by Happy Wishes" loading="lazy" onerror="coverFallback(this,'service-birthday')"></div>
+      <div class="tile-img" data-emoji="🎂"><img src="decor3.jpeg" alt="Birthday decoration by Happy Wishes" loading="lazy" onerror="coverFallback(this,'decor3')"></div>
       <div class="tile-body"><h3>Birthday</h3><p>Theme decor, balloons, cake table</p></div>
     </div>
     <div class="tile">
-      <div class="tile-img" data-emoji="🏢"><img src="decor2.jpeg" alt="Corporate event decoration by Happy Wishes" loading="lazy" onerror="coverFallback(this,'service-corporate')"></div>
+      <div class="tile-img" data-emoji="🏢"><img src="decor2.jpeg" alt="Corporate event decoration by Happy Wishes" loading="lazy" onerror="coverFallback(this,'decor2')"></div>
       <div class="tile-body"><h3>Corporate</h3><p>Launches, conferences, annual days</p></div>
     </div>
     <div class="tile">
-      <div class="tile-img" data-emoji="🏠"><img src="decor4.jpeg" alt="House warming decoration by Happy Wishes" loading="lazy" onerror="coverFallback(this,'service-housewarming')"></div>
+      <div class="tile-img" data-emoji="🏠"><img src="decor4.jpeg" alt="House warming decoration by Happy Wishes" loading="lazy" onerror="coverFallback(this,'decor4')"></div>
       <div class="tile-body"><h3>House Warming</h3><p>Traditional and modern decoration</p></div>
     </div>
     <div class="tile">
-      <div class="tile-img" data-emoji="🎉"><img src="decor5.jpeg" alt="Party decoration by Happy Wishes" loading="lazy" onerror="coverFallback(this,'service-parties')"></div>
+      <div class="tile-img" data-emoji="🎉"><img src="decor5.jpeg" alt="Party decoration by Happy Wishes" loading="lazy" onerror="coverFallback(this,'decor5')"></div>
       <div class="tile-body"><h3>Parties</h3><p>Anniversary, baby shower, and more</p></div>
     </div>
-
   </div>
 </section>
 
@@ -304,7 +304,7 @@
 <footer>© 2026 Happy Wishes - Complete Event Solutions · Ajmer, Rajasthan</footer>
 
 <!-- Gallery pop-up -->
-<div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Photo Gallery">
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Photo gallery">
   <div class="modal-head">
     <h3 id="modalTitle"></h3>
     <button class="close" id="modalClose" aria-label="Close">&#10005;</button>
@@ -325,26 +325,26 @@
 
 <script>
   /* ===== PHOTO LIST FOR EACH EVENT =====
-     Put your photos in the same folder as index.html and name them like:
-     haldi1.jpeg, haldi2.jpeg ... haldi12.jpeg
-     (.jpeg, .jpg, .png and .webp all work - no need to write the ending below).
-     The number is how many photo names to try. Missing photos are hidden automatically. */
+     The first name in each list is the cover photo you already have (Haldi, Mhendi ...).
+     The other photos are named like: haldi1.jpeg, haldi2.jpeg ... haldi12.jpeg
+     (.jpeg, .jpg, .png and .webp all work - no need to write the ending).
+     Missing photos are hidden automatically. */
   function list(prefix, count, cover) {
     const a = [cover];
     for (let i = 1; i <= count; i++) a.push(prefix + i);
     return a;
   }
   const galleries = {
-    haldi:     { title: 'Haldi Ceremony',       photos: list('haldi', 12, 'decor1') },
-    mehndi:    { title: 'Mhendi Carnival',      photos: list('mehndi', 12, 'decor2') },
-    sangeet:   { title: 'Sangeet Night',        photos: list('sangeet', 12, 'decor3') },
-    barat:     { title: 'Barat & Couple Entry', photos: list('barat', 12, 'decor4') },
-    reception: { title: 'Reception & Phere',    photos: list('reception', 12, 'decor5') }
+    haldi:     { title: 'Haldi Ceremony',       photos: list('haldi/', 15, 'Haldi') },
+    mehndi:    { title: 'Mhendi Carnival',      photos: list('mhendi/', 15, 'Mhendi') },
+    sangeet:   { title: 'Sangeet Night',        photos: list('sangeet/', 15, 'Sangeet_Night') },
+    barat:     { title: 'Barat & Couple Entry', photos: list('barat', 12, 'Barat') },
+    reception: { title: 'Reception & Phere',    photos: list('reception', 12, 'Reception') }
   };
 
   const EXTS = ['jpeg', 'jpg', 'png', 'webp'];
 
-  // Card cover: if decor1.jpeg is not found, try .jpg, .png, .webp
+  // Card cover: if the .jpeg is not found, try .jpg, .png, .webp
   function coverFallback(img, base) {
     const n = (parseInt(img.dataset.n || '0', 10)) + 1;
     img.dataset.n = n;
@@ -383,6 +383,9 @@
     grid.innerHTML = '';
     empty.style.display = 'none';
     let loaded = 0, finished = 0;
+    function check() {
+      if (finished === g.photos.length && loaded === 0) empty.style.display = 'block';
+    }
     g.photos.forEach(base => {
       const img = loadPhoto(base, g.title + ' decoration by Happy Wishes', ok => {
         finished++;
@@ -392,9 +395,6 @@
       img.onclick = () => openViewer(img);
       grid.appendChild(img);
     });
-    function check() {
-      if (finished === g.photos.length && loaded === 0) empty.style.display = 'block';
-    }
     modal.classList.add('open');
     modal.scrollTop = 0;
     document.body.style.overflow = 'hidden';
@@ -466,8 +466,8 @@
   document.getElementById('prev').onclick = () => step(-1);
   document.getElementById('next').onclick = () => step(1);
 
-  // Click a card to open its photo Gallery
-  cards.forEach(c => c.addEventListener('click', () => openGallery(c.dataset.Gallery)));
+  // Click a card to open its photo gallery
+  cards.forEach(c => c.addEventListener('click', () => openGallery(c.dataset.gallery)));
 
   // Start on the middle card
   window.addEventListener('load', () => {

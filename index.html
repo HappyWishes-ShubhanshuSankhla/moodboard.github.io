@@ -335,14 +335,14 @@
     return a;
   }
   const galleries = {
-    haldi:     { title: 'Haldi Ceremony',       photos: list('haldi/', 8, 'Haldi') },
-    mehndi:    { title: 'Mhendi Carnival',      photos: list('mhendi/', 10, 'Mhendi') },
-    sangeet:   { title: 'Sangeet Night',        photos: list('sangeet/', 8, 'Sangeet_Night') },
+    haldi:     { title: 'Haldi Ceremony',       photos: list('haldi/', 15, 'Haldi') },
+    mehndi:    { title: 'Mhendi Carnival',      photos: list('mhendi/', 15, 'Mhendi') },
+    sangeet:   { title: 'Sangeet Night',        photos: list('sangeet/', 15, 'Sangeet_Night') },
     barat:     { title: 'Barat & Couple Entry', photos: list('barat', 12, 'Barat') },
     reception: { title: 'Reception & Phere',    photos: list('reception', 12, 'Reception') }
   };
 
-  const EXTS = ['jpeg', 'jpg', 'png', 'webp'];
+  const EXTS = ['jpeg', 'jpg', 'png', 'webp', 'JPG', 'JPEG', 'PNG', 'WEBP'];
 
   // Card cover: if the .jpeg is not found, try .jpg, .png, .webp
   function coverFallback(img, base) {
@@ -356,14 +356,15 @@
   function loadPhoto(base, alt, done) {
     const img = new Image();
     let i = 0;
+    const hasExt = /\.(jpe?g|png|webp)$/i.test(base);   // full file name given
     img.alt = alt;
     img.onload = () => done(true);
     img.onerror = () => {
       i++;
-      if (i < EXTS.length) img.src = base + '.' + EXTS[i];
+      if (!hasExt && i < EXTS.length) img.src = base + '.' + EXTS[i];
       else { img.remove(); done(false); }
     };
-    img.src = base + '.' + EXTS[0];
+    img.src = hasExt ? base : base + '.' + EXTS[0];
     return img;
   }
 

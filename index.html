@@ -159,7 +159,53 @@
     border-top: 1px solid rgba(255,255,255,.15);
   }
 
+  /* Gallery pop-up */
+  .modal {
+    position: fixed; inset: 0; z-index: 100;
+    background: rgba(10,6,8,.94); backdrop-filter: blur(8px);
+    display: none; flex-direction: column; overflow-y: auto;
+  }
+  .modal.open { display: flex; animation: fade .25s ease; }
+  @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+  .modal-head {
+    position: sticky; top: 0; z-index: 2;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 16px 28px; background: rgba(10,6,8,.85);
+    border-bottom: 1px solid rgba(255,255,255,.15);
+  }
+  .modal-head h3 { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 30px; font-weight: 500; }
+  .close {
+    width: 42px; height: 42px; border-radius: 50%; font-size: 22px; cursor: pointer;
+    border: 1px solid rgba(255,255,255,.4); background: transparent; color: #fff;
+  }
+  .close:hover { background: var(--gold-dark); }
+  .photo-grid {
+    columns: 3 260px; column-gap: 14px; padding: 24px 28px 40px; max-width: 1200px; margin: 0 auto; width: 100%;
+  }
+  .photo-grid img {
+    width: 100%; display: block; margin-bottom: 14px; border-radius: 12px;
+    cursor: zoom-in; transition: transform .2s, box-shadow .2s;
+    border: 1px solid rgba(255,255,255,.15);
+  }
+  .photo-grid img:hover { transform: scale(1.02); box-shadow: 0 10px 26px rgba(0,0,0,.6); }
+  .empty { text-align: center; padding: 60px 20px; opacity: .7; display: none; }
+  .modal-cta { text-align: center; padding: 0 20px 40px; }
+
+  /* Full photo viewer */
+  .viewer {
+    position: fixed; inset: 0; z-index: 200; background: rgba(0,0,0,.96);
+    display: none; align-items: center; justify-content: center;
+  }
+  .viewer.open { display: flex; }
+  .viewer img { max-width: 92vw; max-height: 88vh; border-radius: 10px; }
+  .viewer .count { position: absolute; bottom: 18px; left: 0; right: 0; text-align: center; font-size: 13px; opacity: .7; }
+  .viewer .arrow { display: block; }
+  .viewer .close { position: absolute; top: 18px; right: 18px; }
+
   @media (max-width: 700px) {
+    .modal-head { padding: 12px 16px; }
+    .photo-grid { padding: 16px; columns: 2 140px; column-gap: 10px; }
+    .photo-grid img { margin-bottom: 10px; }
     header { padding: 12px 18px; }
     nav { display: none; }
     .arrow { display: none; }
@@ -194,11 +240,11 @@
 <section class="carousel-wrap" id="gallery">
   <button class="arrow left" id="prev" aria-label="Previous">&#8249;</button>
   <div class="carousel" id="carousel">
-    <div class="card"><img src="decor1.jpeg" alt="Wedding decoration by Happy Wishes" loading="lazy" onerror="this.remove()"><span>Wedding</span></div>
-    <div class="card"><img src="decor2.jpeg" alt="Corporate event decoration by Happy Wishes" loading="lazy" onerror="this.remove()"><span>Corporate</span></div>
-    <div class="card"><img src="decor3.jpeg" alt="Birthday decoration by Happy Wishes" loading="lazy" onerror="this.remove()"><span>Birthday</span></div>
-    <div class="card"><img src="decor4.jpeg" alt="House warming decoration by Happy Wishes" loading="lazy" onerror="this.remove()"><span>House Warming</span></div>
-    <div class="card"><img src="decor5.jpeg" alt="Party decoration by Happy Wishes" loading="lazy" onerror="this.remove()"><span>Parties</span></div>
+    <div class="card" data-gallery="wedding"><img src="decor1.jpeg" alt="Wedding decoration by Happy Wishes" loading="lazy" onerror="this.remove()"><span>Wedding</span></div>
+    <div class="card" data-gallery="corporate"><img src="decor2.jpeg" alt="Corporate event decoration by Happy Wishes" loading="lazy" onerror="this.remove()"><span>Corporate</span></div>
+    <div class="card" data-gallery="housewarming"><img src="decor3.jpeg" alt="Birthday decoration by Happy Wishes" loading="lazy" onerror="this.remove()"><span></span>Birthday</div>
+    <div class="card" data-gallery="birthday"><img src="decor4.jpeg" alt="House warming decoration by Happy Wishes" loading="lazy" onerror="this.remove()"><span>House Warming</span></div>
+    <div class="card" data-gallery="party"><img src="decor5.jpeg" alt="Party decoration by Happy Wishes" loading="lazy" onerror="this.remove()"><span>Parties</span></div>
   </div>
   <button class="arrow right" id="next" aria-label="Next">&#8250;</button>
 </section>
@@ -228,7 +274,122 @@
 
 <footer>© 2026 Happy Wishes - Complete Event Solutions · Ajmer, Rajasthan</footer>
 
+<!-- Gallery pop-up -->
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Photo gallery">
+  <div class="modal-head">
+    <h3 id="modalTitle"></h3>
+    <button class="close" id="modalClose" aria-label="Close">&#10005;</button>
+  </div>
+  <div class="photo-grid" id="photoGrid"></div>
+  <div class="empty" id="empty">Photos coming soon. Call us to see more of our work!</div>
+  <div class="modal-cta"><a class="btn" href="tel:+918559907812">Book this style of event</a></div>
+</div>
+
+<!-- Full photo viewer -->
+<div class="viewer" id="viewer">
+  <button class="close" id="viewerClose" aria-label="Close">&#10005;</button>
+  <button class="arrow left" id="vPrev" aria-label="Previous photo">&#8249;</button>
+  <img id="viewerImg" src="" alt="">
+  <button class="arrow right" id="vNext" aria-label="Next photo">&#8250;</button>
+  <div class="count" id="viewerCount"></div>
+</div>
+
 <script>
+  /* ===== PHOTO LIST FOR EACH EVENT =====
+     Put your photos in the same folder as index.html and name them like:
+     wedding1.jpg, wedding2.jpg ... wedding12.jpg
+     The number is how many photo names to try. Missing photos are hidden automatically. */
+  function list(prefix, count, cover) {
+    const a = [cover];
+    for (let i = 1; i <= count; i++) a.push(prefix + i + '.jpg');
+    return a;
+  }
+  const galleries = {
+    wedding:      { title: 'Wedding',       photos: list('wedding', 12, 'decor1.jpg') },
+    corporate:    { title: 'Corporate',     photos: list('corporate', 12, 'decor2.jpg') },
+    housewarming: { title: 'House Warming', photos: list('housewarming', 12, 'decor3.jpg') },
+    birthday:     { title: 'Birthday',      photos: list('birthday', 12, 'decor4.jpg') },
+    party:        { title: 'Parties',       photos: list('party', 12, 'decor5.jpg') }
+  };
+
+  const modal = document.getElementById('modal');
+  const grid = document.getElementById('photoGrid');
+  const empty = document.getElementById('empty');
+  const viewer = document.getElementById('viewer');
+  const viewerImg = document.getElementById('viewerImg');
+  const viewerCount = document.getElementById('viewerCount');
+  let current = [];
+  let index = 0;
+
+  function openGallery(key) {
+    const g = galleries[key];
+    if (!g) return;
+    document.getElementById('modalTitle').textContent = g.title;
+    grid.innerHTML = '';
+    empty.style.display = 'none';
+    let loaded = 0, finished = 0;
+    g.photos.forEach(src => {
+      const img = new Image();
+      img.alt = g.title + ' decoration by Happy Wishes';
+      img.loading = 'lazy';
+      img.onload = () => { loaded++; finished++; check(); };
+      img.onerror = () => { img.remove(); finished++; check(); };
+      img.onclick = () => openViewer(img);
+      img.src = src;
+      grid.appendChild(img);
+    });
+    function check() {
+      if (finished === g.photos.length && loaded === 0) empty.style.display = 'block';
+    }
+    modal.classList.add('open');
+    modal.scrollTop = 0;
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeGallery() {
+    modal.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  function openViewer(img) {
+    current = Array.from(grid.querySelectorAll('img'));
+    index = current.indexOf(img);
+    showPhoto();
+    viewer.classList.add('open');
+  }
+  function showPhoto() {
+    viewerImg.src = current[index].src;
+    viewerImg.alt = current[index].alt;
+    viewerCount.textContent = (index + 1) + ' / ' + current.length;
+  }
+  function move(d) {
+    index = (index + d + current.length) % current.length;
+    showPhoto();
+  }
+
+  document.getElementById('modalClose').onclick = closeGallery;
+  document.getElementById('viewerClose').onclick = () => viewer.classList.remove('open');
+  document.getElementById('vPrev').onclick = () => move(-1);
+  document.getElementById('vNext').onclick = () => move(1);
+  viewer.addEventListener('click', e => { if (e.target === viewer) viewer.classList.remove('open'); });
+  document.addEventListener('keydown', e => {
+    if (viewer.classList.contains('open')) {
+      if (e.key === 'Escape') viewer.classList.remove('open');
+      if (e.key === 'ArrowLeft') move(-1);
+      if (e.key === 'ArrowRight') move(1);
+    } else if (modal.classList.contains('open') && e.key === 'Escape') {
+      closeGallery();
+    }
+  });
+
+  // Touch swipe in full photo viewer
+  let touchX = 0;
+  viewer.addEventListener('touchstart', e => { touchX = e.touches[0].clientX; }, { passive: true });
+  viewer.addEventListener('touchend', e => {
+    const dx = e.changedTouches[0].clientX - touchX;
+    if (Math.abs(dx) > 50) move(dx < 0 ? 1 : -1);
+  });
+
   const carousel = document.getElementById('carousel');
   const cards = document.querySelectorAll('.card');
 
@@ -251,9 +412,8 @@
   document.getElementById('prev').onclick = () => step(-1);
   document.getElementById('next').onclick = () => step(1);
 
-  // Click a card to bring it to the centre
-  cards.forEach(c => c.addEventListener('click', () =>
-    c.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' })));
+  // Click a card to open its photo gallery
+  cards.forEach(c => c.addEventListener('click', () => openGallery(c.dataset.gallery)));
 
   // Start on the middle card
   window.addEventListener('load', () => {

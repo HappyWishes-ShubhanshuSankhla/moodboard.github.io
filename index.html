@@ -38,7 +38,7 @@
   .bg {
     position: fixed; inset: 0; z-index: -2;
     background:
-      url('background1.jpg') center/cover no-repeat,
+      url('background.jpeg') center/cover no-repeat,
       linear-gradient(135deg, #3a1230, #1a0f1f 50%, #3b2412);
   }
   .bg::after {
@@ -335,9 +335,9 @@
     return a;
   }
   const galleries = {
-    haldi:     { title: 'Haldi Ceremony',       photos: list('haldi/', 15, 'Haldi') },
-    mehndi:    { title: 'Mhendi Carnival',      photos: list('mhendi/', 15, 'Mhendi') },
-    sangeet:   { title: 'Sangeet Night',        photos: list('sangeet/', 15, 'Sangeet_Night') },
+    haldi:     { title: 'Haldi Ceremony',       folder: 'Haldi folder',   cover: 'Haldi',         photos: list('Haldi folder/', 15, 'Haldi') },
+    mehndi:    { title: 'Mhendi Carnival',      folder: 'Mhendi folder',  cover: 'Mhendi',        photos: list('Mhendi folder/', 15, 'Mhendi') },
+    sangeet:   { title: 'Sangeet Night',        folder: 'Sangeet folder', cover: 'Sangeet_Night', photos: list('Sangeet folder/', 15, 'Sangeet_Night') },
     barat:     { title: 'Barat & Couple Entry', photos: list('barat', 12, 'Barat') },
     reception: { title: 'Reception & Phere',    photos: list('reception', 12, 'Reception') }
   };
@@ -368,6 +368,28 @@
     return img;
   }
 
+  /* Auto-detect every photo inside a GitHub folder - photo names do not matter.
+     If this ever fails, the numbered names (1.jpeg, 2.jpeg ...) are used instead. */
+  const GITHUB_USER = 'HappyWishes-ShubhanshuSankhla';
+  const GITHUB_REPO = 'HappyWishes-ShubhanshuSankhla.github.io';
+
+  function getPhotoList(g) {
+    if (!g.folder) return Promise.resolve(g.photos);
+    const url = 'https://api.github.com/repos/' + GITHUB_USER + '/' + GITHUB_REPO +
+                '/contents/' + encodeURIComponent(g.folder);
+    return fetch(url)
+      .then(r => { if (!r.ok) throw new Error('list failed'); return r.json(); })
+      .then(files => {
+        const names = files
+          .filter(f => f.type === 'file' && /\.(jpe?g|png|webp)$/i.test(f.name))
+          .map(f => f.path)
+          .sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
+        if (!names.length) throw new Error('no photos');
+        return [g.cover].concat(names);
+      })
+      .catch(() => g.photos);
+  }
+
   const modal = document.getElementById('modal');
   const grid = document.getElementById('photoGrid');
   const empty = document.getElementById('empty');
@@ -383,18 +405,21 @@
     document.getElementById('modalTitle').textContent = g.title;
     grid.innerHTML = '';
     empty.style.display = 'none';
-    let loaded = 0, finished = 0;
-    function check() {
-      if (finished === g.photos.length && loaded === 0) empty.style.display = 'block';
-    }
-    g.photos.forEach(base => {
-      const img = loadPhoto(base, g.title + ' decoration by Happy Wishes', ok => {
-        finished++;
-        if (ok) loaded++;
-        check();
+    getPhotoList(g).then(photos => {
+      if (!modal.classList.contains('open')) return;
+      let loaded = 0, finished = 0;
+      function check() {
+        if (finished === photos.length && loaded === 0) empty.style.display = 'block';
+      }
+      photos.forEach(base => {
+        const img = loadPhoto(base, g.title + ' decoration by Happy Wishes', ok => {
+          finished++;
+          if (ok) loaded++;
+          check();
+        });
+        img.onclick = () => openViewer(img);
+        grid.appendChild(img);
       });
-      img.onclick = () => openViewer(img);
-      grid.appendChild(img);
     });
     modal.classList.add('open');
     modal.scrollTop = 0;

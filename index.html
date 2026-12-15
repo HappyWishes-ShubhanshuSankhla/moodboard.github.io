@@ -233,9 +233,9 @@
 <header>
   <div class="logo">HAPPY <b>WISHES</b></div>
   <nav>
-    <a href="#gallery">Gallery</a>
-    <a href="#services">Events</a>
-    <a href="#contact">Contact</a>
+    <a href="#Gallery">Gallery</a>
+    <a href="#Services">Events</a>
+    <a href="#Contact">Contact</a>
   </nav>
   <a class="btn" href="tel:+918559907812">Call us</a>
 </header>
@@ -246,18 +246,18 @@
   <p>Weddings, birthdays, corporate events and every special moment - planned and decorated by the Happy Wishes team.</p>
   <div class="actions">
     <a class="btn" href="tel:+918559907812">Book your event</a>
-    <a class="btn ghost" href="#gallery">See our work</a>
+    <a class="btn ghost" href="#Gallery">See our work</a>
   </div>
 </section>
 
-<section class="carousel-wrap" id="gallery">
+<section class="carousel-wrap" id="Gallery">
   <button class="arrow left" id="prev" aria-label="Previous">&#8249;</button>
   <div class="carousel" id="carousel">
-    <div class="card" data-gallery="haldi"><img src="Haldi.jpeg" alt="Haldi Ceremony decoration by Happy Wishes" loading="lazy" onerror="coverFallback(this,'decor1')"><span>Haldi Ceremony</span></div>
-    <div class="card" data-gallery="mehndi"><img src="Mhendi.jpeg" alt="Mhendi Carnival decoration by Happy Wishes" loading="lazy" onerror="coverFallback(this,'decor2')"><span>Mhendi Carnival</span></div>
-    <div class="card" data-gallery="sangeet"><img src="decor3.jpeg" alt="Sangeet Night decoration by Happy Wishes" loading="lazy" onerror="coverFallback(this,'decor3')"><span>Sangeet Night</span></div>
-    <div class="card" data-gallery="barat"><img src="decor4.jpeg" alt="Barat and Couple Entry decoration by Happy Wishes" loading="lazy" onerror="coverFallback(this,'decor4')"><span>Barat &amp; Couple Entry</span></div>
-    <div class="card" data-gallery="reception"><img src="decor5.jpeg" alt="Reception and Phere decoration by Happy Wishes" loading="lazy" onerror="coverFallback(this,'decor5')"><span>Reception &amp; Phere</span></div>
+    <div class="card" data-Gallery="haldi"><img src="Haldi.jpeg" alt="Haldi Ceremony decoration by Happy Wishes" loading="lazy" onerror="coverFallback(this,'decor1')"><span>Haldi Ceremony</span></div>
+    <div class="card" data-Gallery="mehndi"><img src="Mhendi.jpeg" alt="Mhendi Carnival decoration by Happy Wishes" loading="lazy" onerror="coverFallback(this,'decor2')"><span>Mhendi Carnival</span></div>
+    <div class="card" data-Gallery="sangeet"><img src="decor3.jpeg" alt="Sangeet Night decoration by Happy Wishes" loading="lazy" onerror="coverFallback(this,'decor3')"><span>Sangeet Night</span></div>
+    <div class="card" data-Gallery="barat"><img src="decor4.jpeg" alt="Barat and Couple Entry decoration by Happy Wishes" loading="lazy" onerror="coverFallback(this,'decor4')"><span>Barat &amp; Couple Entry</span></div>
+    <div class="card" data-Gallery="reception"><img src="decor5.jpeg" alt="Reception and Phere decoration by Happy Wishes" loading="lazy" onerror="coverFallback(this,'decor5')"><span>Reception &amp; Phere</span></div>
   </div>
   <button class="arrow right" id="next" aria-label="Next">&#8250;</button>
 </section>
@@ -304,7 +304,7 @@
 <footer>© 2026 Happy Wishes - Complete Event Solutions · Ajmer, Rajasthan</footer>
 
 <!-- Gallery pop-up -->
-<div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Photo gallery">
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Photo Gallery">
   <div class="modal-head">
     <h3 id="modalTitle"></h3>
     <button class="close" id="modalClose" aria-label="Close">&#10005;</button>
@@ -466,8 +466,8 @@
   document.getElementById('prev').onclick = () => step(-1);
   document.getElementById('next').onclick = () => step(1);
 
-  // Click a card to open its photo gallery
-  cards.forEach(c => c.addEventListener('click', () => openGallery(c.dataset.gallery)));
+  // Click a card to open its photo Gallery
+  cards.forEach(c => c.addEventListener('click', () => openGallery(c.dataset.Gallery)));
 
   // Start on the middle card
   window.addEventListener('load', () => {

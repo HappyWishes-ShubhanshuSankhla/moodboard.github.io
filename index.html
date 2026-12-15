@@ -57,14 +57,17 @@
     border-bottom: 1px solid rgba(255,255,255,.15);
   }
   .logo {
-    font-family: 'Cormorant Garamond', Georgia, serif;
-    letter-spacing: 6px; font-size: 22px; font-weight: 600;
-  }
-  .logo b { color: var(--gold); font-weight: 600; }
-  nav a {
-    color: #fff; text-decoration: none; margin: 0 14px; font-size: 14px;
-    opacity: .85; transition: opacity .2s, color .2s;
-  }
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  letter-spacing: 6px; font-size: 22px; font-weight: 600;
+  color: #ffffff;
+}
+.logo .by {
+  font-family: 'Great Vibes', cursive;
+  color: #d9a566;
+  font-size: 30px; font-weight: 400;
+  letter-spacing: 1px;
+  margin-left: 6px;
+}
   nav a:hover { opacity: 1; color: var(--gold); }
   .btn {
     background: linear-gradient(135deg, var(--gold-dark), var(--gold));
@@ -233,7 +236,7 @@
 <div class="bg"></div>
 
 <header>
-  <div class="logo">HAPPY <b>WISHES <b>by <b>Shubhanshu Sankhla</b></div>
+<div class="logo">HAPPY WISHES <span class="by">by Shubhanshu Sankhla</span></div>
   <nav>
     <a href="#gallery">Gallery</a>
     <a href="#services">Events</a>

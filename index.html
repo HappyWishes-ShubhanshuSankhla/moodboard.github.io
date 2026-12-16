@@ -78,6 +78,19 @@
     pointer-events: none;   /* nobody can click to pause */
   }
   .intro-video video::-webkit-media-controls { display: none !important; }
+  .sound-ctrl {
+    position: absolute; right: 14px; bottom: 14px; z-index: 3;
+    display: flex; align-items: center; gap: 10px;
+    padding: 6px 12px 6px 6px; border-radius: 30px;
+    background: rgba(0,0,0,.55); border: 1px solid rgba(255,255,255,.3);
+    backdrop-filter: blur(6px);
+  }
+  .sound-ctrl button {
+    width: 38px; height: 38px; border-radius: 50%; border: 0; cursor: pointer;
+    font-size: 18px; color: #fff;
+    background: linear-gradient(135deg, var(--gold-dark), var(--gold));
+  }
+  .sound-ctrl input[type=range] { width: 90px; accent-color: var(--gold); cursor: pointer; }
   nav a {
     color: #fff; text-decoration: none; margin: 0 14px; font-size: 14px;
     opacity: .85; transition: opacity .2s, color .2s;
@@ -239,6 +252,8 @@
     .photo-grid img { margin-bottom: 10px; }
     header { padding: 12px 18px; }
     nav { display: none; }
+    .sound-ctrl input[type=range] { display: none; }
+    .sound-ctrl { padding: 5px; }
     .logo { font-size: 15px; letter-spacing: 3px; }
     .logo .by { font-size: 22px; }
     .arrow { display: none; }
@@ -267,6 +282,10 @@
          disablepictureinpicture disableremoteplayback controlslist="nodownload nofullscreen noremoteplayback">
     <source src="intro.mp4" type="video/mp4">
   </video>
+  <div class="sound-ctrl">
+    <button id="soundBtn" type="button" aria-label="Turn sound on or off">&#128263;</button>
+    <input id="volRange" type="range" min="0" max="1" step="0.05" value="0.7" aria-label="Volume">
+  </div>
 </section>
 
 <section class="hero">
@@ -362,13 +381,14 @@
     for (let i = 1; i <= count; i++) a.push(prefix + i);
     return a;
   }
-    const galleries = {
-    haldi:     { title: 'Haldi Ceremony',       folder: 'Haldi folder',     cover: 'Haldi',         photos: list('Haldi folder/', 15, 'Haldi') },
-    mehndi:    { title: 'Mhendi Carnival',      folder: 'Mhendi folder',    cover: 'Mhendi',        photos: list('Mhendi folder/', 15, 'Mhendi') },
-    sangeet:   { title: 'Sangeet Night',        folder: 'Sangeet folder',   cover: 'Sangeet_Night', photos: list('Sangeet folder/', 15, 'Sangeet_Night') },
-    barat:     { title: 'Barat & Couple Entry', folder: 'Barat folder',     cover: 'Barat',         photos: list('Barat folder/', 15, 'Barat') },
-    reception: { title: 'Reception & Phere',    folder: 'Reception folder', cover: 'Reception',     photos: list('Reception folder/', 15, 'Reception') }
+  const galleries = {
+    haldi:     { title: 'Haldi Ceremony',       folder: 'Haldi folder',   cover: 'Haldi',         photos: list('Haldi folder/', 15, 'Haldi') },
+    mehndi:    { title: 'Mhendi Carnival',      folder: 'Mhendi folder',  cover: 'Mhendi',        photos: list('Mhendi folder/', 15, 'Mhendi') },
+    sangeet:   { title: 'Sangeet Night',        folder: 'Sangeet folder', cover: 'Sangeet_Night', photos: list('Sangeet folder/', 15, 'Sangeet_Night') },
+    barat:     { title: 'Barat & Couple Entry', folder: 'Barat folder',     cover: 'Barat',     photos: list('Barat folder/', 15, 'Barat') },
+    reception: { title: 'Reception & Phere',    folder: 'Reception folder', cover: 'Reception', photos: list('Reception folder/', 15, 'Reception') }
   };
+
   const EXTS = ['jpeg', 'jpg', 'png', 'webp', 'JPG', 'JPEG', 'PNG', 'WEBP'];
 
   // Card cover: if the .jpeg is not found, try .jpg, .png, .webp
@@ -528,6 +548,27 @@
   introVideo.play().catch(() => {});
   introVideo.addEventListener('pause', () => { if (!document.hidden) introVideo.play().catch(() => {}); });
   document.addEventListener('visibilitychange', () => { if (!document.hidden) introVideo.play().catch(() => {}); });
+  // Sound button + volume slider (browsers only allow sound after a tap/click)
+  const soundBtn = document.getElementById('soundBtn');
+  const volRange = document.getElementById('volRange');
+  introVideo.volume = 0.7;
+  function updateSoundIcon() {
+    soundBtn.innerHTML = (introVideo.muted || introVideo.volume === 0) ? '&#128263;' : '&#128266;';
+  }
+  soundBtn.addEventListener('click', () => {
+    introVideo.muted = !introVideo.muted;
+    if (!introVideo.muted && introVideo.volume === 0) { introVideo.volume = 0.7; volRange.value = 0.7; }
+    introVideo.play().catch(() => {});
+    updateSoundIcon();
+  });
+  volRange.addEventListener('input', () => {
+    introVideo.volume = parseFloat(volRange.value);
+    introVideo.muted = introVideo.volume === 0;
+    introVideo.play().catch(() => {});
+    updateSoundIcon();
+  });
+  updateSoundIcon();
+
   // If intro.mp4 is not uploaded yet, hide the video area
   introVideo.querySelector('source').addEventListener('error', () => {
     document.getElementById('intro').style.display = 'none';

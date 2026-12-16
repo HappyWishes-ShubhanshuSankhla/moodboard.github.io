@@ -68,9 +68,14 @@
 
   /* Intro video (plays by itself, no controls) */
   .intro-video {
-    position: relative; width: 100%;
-    height: calc(100vh - 70px); max-height: 80vh; min-height: 240px;
-    background: linear-gradient(135deg, #3a1230, #1a0f1f 50%, #3b2412);
+    position: relative;
+    width: 92%; max-width: 1100px;
+    margin: 28px auto 0;
+    aspect-ratio: 16 / 9;
+    border-radius: 20px;
+    border: 1px solid rgba(255,255,255,.25);
+    box-shadow: 0 14px 34px rgba(0,0,0,.55);
+    background: #000;
     overflow: hidden;
   }
   .intro-video video {
@@ -362,13 +367,14 @@
     for (let i = 1; i <= count; i++) a.push(prefix + i);
     return a;
   }
-    const galleries = {
-    haldi:     { title: 'Haldi Ceremony',       folder: 'Haldi folder',     cover: 'Haldi',         photos: list('Haldi folder/', 15, 'Haldi') },
-    mehndi:    { title: 'Mhendi Carnival',      folder: 'Mhendi folder',    cover: 'Mhendi',        photos: list('Mhendi folder/', 15, 'Mhendi') },
-    sangeet:   { title: 'Sangeet Night',        folder: 'Sangeet folder',   cover: 'Sangeet_Night', photos: list('Sangeet folder/', 15, 'Sangeet_Night') },
-    barat:     { title: 'Barat & Couple Entry', folder: 'Barat folder',     cover: 'Barat',         photos: list('Barat folder/', 15, 'Barat') },
-    reception: { title: 'Reception & Phere',    folder: 'Reception folder', cover: 'Reception',     photos: list('Reception folder/', 15, 'Reception') }
+  const galleries = {
+    haldi:     { title: 'Haldi Ceremony',       folder: 'Haldi folder',   cover: 'Haldi',         photos: list('Haldi folder/', 15, 'Haldi') },
+    mehndi:    { title: 'Mhendi Carnival',      folder: 'Mhendi folder',  cover: 'Mhendi',        photos: list('Mhendi folder/', 15, 'Mhendi') },
+    sangeet:   { title: 'Sangeet Night',        folder: 'Sangeet folder', cover: 'Sangeet_Night', photos: list('Sangeet folder/', 15, 'Sangeet_Night') },
+    barat:     { title: 'Barat & Couple Entry', folder: 'Barat folder',     cover: 'Barat',     photos: list('Barat folder/', 15, 'Barat') },
+    reception: { title: 'Reception & Phere',    folder: 'Reception folder', cover: 'Reception', photos: list('Reception folder/', 15, 'Reception') }
   };
+
   const EXTS = ['jpeg', 'jpg', 'png', 'webp', 'JPG', 'JPEG', 'PNG', 'WEBP'];
 
   // Card cover: if the .jpeg is not found, try .jpg, .png, .webp

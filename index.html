@@ -362,14 +362,13 @@
     for (let i = 1; i <= count; i++) a.push(prefix + i);
     return a;
   }
-  const galleries = {
-    haldi:     { title: 'Haldi Ceremony',       folder: 'Haldi folder',   cover: 'Haldi',         photos: list('Haldi folder/', 15, 'Haldi') },
-    mehndi:    { title: 'Mhendi Carnival',      folder: 'Mhendi folder',  cover: 'Mhendi',        photos: list('Mhendi folder/', 15, 'Mhendi') },
-    sangeet:   { title: 'Sangeet Night',        folder: 'Sangeet folder', cover: 'Sangeet_Night', photos: list('Sangeet folder/', 15, 'Sangeet_Night') },
-    barat:     { title: 'Barat & Couple Entry', photos: list('barat', 12, 'Barat') },
-    reception: { title: 'Reception & Phere',    photos: list('reception', 12, 'Reception') }
+    const galleries = {
+    haldi:     { title: 'Haldi Ceremony',       folder: 'Haldi folder',     cover: 'Haldi',         photos: list('Haldi folder/', 15, 'Haldi') },
+    mehndi:    { title: 'Mhendi Carnival',      folder: 'Mhendi folder',    cover: 'Mhendi',        photos: list('Mhendi folder/', 15, 'Mhendi') },
+    sangeet:   { title: 'Sangeet Night',        folder: 'Sangeet folder',   cover: 'Sangeet_Night', photos: list('Sangeet folder/', 15, 'Sangeet_Night') },
+    barat:     { title: 'Barat & Couple Entry', folder: 'Barat folder',     cover: 'Barat',         photos: list('Barat folder/', 15, 'Barat') },
+    reception: { title: 'Reception & Phere',    folder: 'Reception folder', cover: 'Reception',     photos: list('Reception folder/', 15, 'Reception') }
   };
-
   const EXTS = ['jpeg', 'jpg', 'png', 'webp', 'JPG', 'JPEG', 'PNG', 'WEBP'];
 
   // Card cover: if the .jpeg is not found, try .jpg, .png, .webp
